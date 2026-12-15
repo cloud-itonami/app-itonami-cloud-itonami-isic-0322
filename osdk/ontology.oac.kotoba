@@ -1,0 +1,114 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-0322
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.freshwateraquacultureoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-0322")
+  (:iri-base "https://itonami.cloud/ns/freshwater-aquaculture-operations#")
+
+  (class :freshwater-aquaculture-operations/PondRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:freshwater-aquaculture-operations/DomainGovernedArtifact])
+    (:primary-key :freshwater-aquaculture-operations/entityId)
+    (:required [:freshwater-aquaculture-operations/entityId :freshwater-aquaculture-operations/pondName :freshwater-aquaculture-operations/facilityZone :freshwater-aquaculture-operations/surfaceAreaSquareMeters :freshwater-aquaculture-operations/stockCount :freshwater-aquaculture-operations/averageWeightGrams :freshwater-aquaculture-operations/lastStockingDate])
+    (:invariant "Pond identity and registration can only be modified by authorized farm administrators; coordination actors may propose but never directly al")
+    (:meaning "Governor"))
+
+  (class :freshwater-aquaculture-operations/WaterQualityReading
+    (:extends [:kotoba/Resource])
+    (:implements [:freshwater-aquaculture-operations/DomainGovernedArtifact])
+    (:primary-key :freshwater-aquaculture-operations/entityId)
+    (:required [:freshwater-aquaculture-operations/entityId :freshwater-aquaculture-operations/dissolvedOxygenMgL :freshwater-aquaculture-operations/phLevel :freshwater-aquaculture-operations/temperatureCelsius :freshwater-aquaculture-operations/ammoniaMgL :freshwater-aquaculture-operations/salinityPpt :freshwater-aquaculture-operations/readingTimestamp])
+    (:invariant "Any WaterQualityReading with isWithinThreshold=false must automatically generate a HealthConcernFlag linked to the associated PondRecord.")
+    (:meaning "Invariant"))
+
+  (class :freshwater-aquaculture-operations/HealthConcernFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:freshwater-aquaculture-operations/DomainGovernedArtifact])
+    (:primary-key :freshwater-aquaculture-operations/entityId)
+    (:required [:freshwater-aquaculture-operations/entityId :freshwater-aquaculture-operations/concernType :freshwater-aquaculture-operations/severityLevel :freshwater-aquaculture-operations/description :freshwater-aquaculture-operations/flaggedAt :freshwater-aquaculture-operations/isEscalatedToHuman :freshwater-aquaculture-operations/resolvedAt])
+    (:invariant "OperationSchedule entries with effect='propose' must remain in approvalStatus='pending' until a human operator explicitly approves or reject")
+    (:meaning "Governor"))
+
+  (class :freshwater-aquaculture-operations/OperationSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:freshwater-aquaculture-operations/DomainGovernedArtifact])
+    (:primary-key :freshwater-aquaculture-operations/entityId)
+    (:required [:freshwater-aquaculture-operations/entityId :freshwater-aquaculture-operations/operationType :freshwater-aquaculture-operations/proposedStartTime :freshwater-aquaculture-operations/estimatedDurationMinutes :freshwater-aquaculture-operations/proposedBy :freshwater-aquaculture-operations/approvalStatus :freshwater-aquaculture-operations/effect])
+    (:invariant "Every SupplyOrderProposal must carry a proposedAt timestamp and an immutable audit trail of who proposed and who approved it.")
+    (:meaning "Audit"))
+
+  (class :freshwater-aquaculture-operations/SupplyOrderProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:freshwater-aquaculture-operations/DomainGovernedArtifact])
+    (:primary-key :freshwater-aquaculture-operations/entityId)
+    (:required [:freshwater-aquaculture-operations/entityId :freshwater-aquaculture-operations/itemCategory :freshwater-aquaculture-operations/itemName :freshwater-aquaculture-operations/quantity :freshwater-aquaculture-operations/unitOfMeasure :freshwater-aquaculture-operations/estimatedCostYen :freshwater-aquaculture-operations/proposedAt])
+    (:invariant "HealthConcernFlag entries with severityLevel='critical' or 'high' must have isEscalatedToHuman=true before any further action is taken.")
+    (:meaning "Invariant"))
+
+  (relation :freshwater-aquaculture-operations/pondHasWaterQualityReading
+    (:from :freshwater-aquaculture-operations/PondRecord)
+    (:to :freshwater-aquaculture-operations/WaterQualityReading)
+    (:foreign-key :freshwater-aquaculture-operations/entityId))
+
+  (relation :freshwater-aquaculture-operations/pondHasHealthConcernFlag
+    (:from :freshwater-aquaculture-operations/PondRecord)
+    (:to :freshwater-aquaculture-operations/HealthConcernFlag)
+    (:foreign-key :freshwater-aquaculture-operations/entityId))
+
+  (relation :freshwater-aquaculture-operations/pondHasOperationSchedule
+    (:from :freshwater-aquaculture-operations/PondRecord)
+    (:to :freshwater-aquaculture-operations/OperationSchedule)
+    (:foreign-key :freshwater-aquaculture-operations/entityId))
+
+  (relation :freshwater-aquaculture-operations/operationScheduleRequiresSupply
+    (:from :freshwater-aquaculture-operations/OperationSchedule)
+    (:to :freshwater-aquaculture-operations/SupplyOrderProposal)
+    (:foreign-key :freshwater-aquaculture-operations/entityId))
+
+  (relation :freshwater-aquaculture-operations/healthConcernFlagTriggersOperation
+    (:from :freshwater-aquaculture-operations/HealthConcernFlag)
+    (:to :freshwater-aquaculture-operations/OperationSchedule)
+    (:foreign-key :freshwater-aquaculture-operations/entityId))
+
+  (action :freshwater-aquaculture-operations/log-pond-stock-update
+    (:target :freshwater-aquaculture-operations/PondRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a stock count or weight change for a pond, updating stockCount and averageWeightGrams."))
+
+  (action :freshwater-aquaculture-operations/record-water-quality-reading
+    (:target :freshwater-aquaculture-operations/WaterQualityReading)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new water quality reading linked to a pond, capturing dissolved oxygen, pH, temperature, and ammonia levels."))
+
+  (action :freshwater-aquaculture-operations/flag-health-concern
+    (:target :freshwater-aquaculture-operations/HealthConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raise a health or water-quality concern flag that always escalates to a human operator."))
+
+  (action :freshwater-aquaculture-operations/propose-operation-schedule
+    (:target :freshwater-aquaculture-operations/OperationSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a proposed feeding, water-exchange, or harvest schedule for human approval."))
+
+  (action :freshwater-aquaculture-operations/submit-supply-order-proposal
+    (:target :freshwater-aquaculture-operations/SupplyOrderProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a procurement proposal for feed, fingerlings, or equipment."))
+
+  (action :freshwater-aquaculture-operations/escalate-health-concern-to-human
+    (:target :freshwater-aquaculture-operations/HealthConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a health concern flag as escalated to a human operator for review and treatment decisions."))
+
+)

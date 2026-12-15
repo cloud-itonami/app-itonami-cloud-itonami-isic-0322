@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-032-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic0322",
+  "ontologySha256": "59edbdf8b12831f09796c35d753daee9c4008de32762081696a59a5167ef5df5",
+  "ontologyMetadataSha256": "177e7ed0f29840257fc576d1ce51adfdb4ae582f3aa65d469f050e4b9be05b8d",
+  "sdkTreeSha256": "d19ae4d7f9ce441ac2c7147f3867968863a176ade4ab0b245760907703ebd90a",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "0f86da3c97f60d35449482737bad1ecd569567460555e9c9c11acfcb55be8ae8"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "258a71f831fe5f213b6612852db5a4afa266294a4dd93845c192f1d9aed51a44"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "43d396a49a3931fbf51c03f7f372f0bd6b4a061809e2387949b9317d10c33453"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateHealthConcernToHuman.ts",
+      "sha256": "1527a33caaf2f28e6eb3a26f3fa98cbe3bc52a5748df34682d1d3648b06fe54e"
+    },
+    {
+      "path": "sdk/ontology/actions/flagHealthConcern.ts",
+      "sha256": "5257dceba7db585efdcaa526435f433d89578563eef1c845b1e6ce2ad0d8350a"
+    },
+    {
+      "path": "sdk/ontology/actions/logPondStockUpdate.ts",
+      "sha256": "819eece8b973f631309398a7a0503ddefd40341a30084154583f41d7f3b45a71"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeOperationSchedule.ts",
+      "sha256": "a41ec166d5e5b8463ca11ed711afacec9e795cd565361e449d449319b18db31c"
+    },
+    {
+      "path": "sdk/ontology/actions/recordWaterQualityReading.ts",
+      "sha256": "c6846969866dfeb33fdb771f0188b43b9aae778a597112c6999db7eed44ec549"
+    },
+    {
+      "path": "sdk/ontology/actions/submitSupplyOrderProposal.ts",
+      "sha256": "0216b99238620bfcfc9ffc29fcf6ddf69488bc654e7666f99b7d7e23e1f44252"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e15778af8ade064c3f2bd679f9467556981650749ced3480eb627b93dda8e50c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "f8f607a85d5e994c5ae4f53b0ca1c58bd024f75ec0050855707fe955fa708e46"
+    },
+    {
+      "path": "sdk/ontology/objects/HealthConcernFlag.ts",
+      "sha256": "6ed91ddbaf5865b152886fc534d40c49fee320590a4dfe03a9501a19e98b62e8"
+    },
+    {
+      "path": "sdk/ontology/objects/OperationSchedule.ts",
+      "sha256": "704084614f6aa90e70711a9f35a68cdb8a29a59b80e20545cb66ba0a3f356ba0"
+    },
+    {
+      "path": "sdk/ontology/objects/PondRecord.ts",
+      "sha256": "bb5c41e52108a4ae52da08158e60080c3a657d7010645fe1a7bb61d234574332"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyOrderProposal.ts",
+      "sha256": "d5d0ecb0098ca67a2ba26014b10e54a81bc2049669c40b82be7238b7d7fd26ac"
+    },
+    {
+      "path": "sdk/ontology/objects/WaterQualityReading.ts",
+      "sha256": "8db7e1be995e8dbafe22a2b317f31b0dbd43113bc8a440b6d16a89f41a5e7d98"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
