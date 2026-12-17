@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WaterQualityReading } from './WaterQualityReading.js';
-import type { HealthConcernFlag } from './HealthConcernFlag.js';
-import type { OperationSchedule } from './OperationSchedule.js';
+import type { Isic0322SchemeEntry } from './Isic0322SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PondRecord {
+export namespace Isic0322Receipt {
   export type PropertyKeys =
-    | 'averageWeightGrams'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
-    | 'facilityZone'
     | 'governanceStatus'
-    | 'lastStockingDate'
-    | 'pondName'
-    | 'stockCount'
-    | 'surfaceAreaSquareMeters'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly healthConcernFlags: HealthConcernFlag.ObjectSet;
-    readonly operationSchedules: OperationSchedule.ObjectSet;
-    readonly waterQualityReadings: WaterQualityReading.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic0322SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AverageWeightGrams'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly averageWeightGrams: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,21 +58,9 @@ export namespace PondRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FacilityZone'
-     */
-    readonly facilityZone: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,27 +70,39 @@ export namespace PondRecord {
     /**
      *   property status: active
      *
-     *   display name: 'LastStockingDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastStockingDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PondName'
+     *   display name: 'ReceiptId'
      */
-    readonly pondName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'StockCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly stockCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SurfaceAreaSquareMeters'
+     *   display name: 'RootCid'
      */
-    readonly surfaceAreaSquareMeters: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,38 +115,44 @@ export namespace PondRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PondRecord, PondRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0322Receipt, Isic0322Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PondRecord.Props = keyof PondRecord.Props,
-  > = $Osdk.Instance<PondRecord, OPTIONS, K>;
+    K extends keyof Isic0322Receipt.Props = keyof Isic0322Receipt.Props,
+  > = $Osdk.Instance<Isic0322Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PondRecord.Props = keyof PondRecord.Props,
+    K extends keyof Isic0322Receipt.Props = keyof Isic0322Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PondRecord extends $ObjectTypeDefinition {
+export interface Isic0322Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PondRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic0322Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PondRecord.ObjectSet;
-    props: PondRecord.Props;
-    linksType: PondRecord.Links;
-    strictProps: PondRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PondRecord';
-    description: 'A registered pond, tank, or raceway within the freshwater aquaculture facility, holding stock and water-quality data.';
-    displayName: 'Pond Record';
+    objectSet: Isic0322Receipt.ObjectSet;
+    props: Isic0322Receipt.Props;
+    linksType: Isic0322Receipt.Links;
+    strictProps: Isic0322Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic0322Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-0322.';
+    displayName: 'ISIC-0322 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,26 +160,24 @@ export interface PondRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      healthConcernFlags: $ObjectMetadata.Link<HealthConcernFlag, true>;
-      operationSchedules: $ObjectMetadata.Link<OperationSchedule, true>;
-      waterQualityReadings: $ObjectMetadata.Link<WaterQualityReading, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic0322SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AverageWeightGrams'
+       *   display name: 'CanonicalTargetId'
        */
-      averageWeightGrams: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,21 +193,9 @@ export interface PondRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FacilityZone'
-       */
-      facilityZone: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,27 +205,39 @@ export interface PondRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastStockingDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastStockingDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PondName'
+       *   display name: 'ReceiptId'
        */
-      pondName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StockCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      stockCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SurfaceAreaSquareMeters'
+       *   display name: 'RootCid'
        */
-      surfaceAreaSquareMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,22 +250,28 @@ export interface PondRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PondRecord';
+    rid: 'ri.Isic0322Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PondRecord = {
+export const Isic0322Receipt = {
   type: 'object',
-  apiName: 'PondRecord',
+  apiName: 'Isic0322Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PondRecord',
+    rid: 'ri.Isic0322Receipt',
   },
-} satisfies PondRecord & { internalDoNotUseMetadata: { rid: string } } as PondRecord;
+} satisfies Isic0322Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic0322Receipt;
