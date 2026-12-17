@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-0322" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-032-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.freshwateraquacultureoperations" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic0322" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic0322" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Freshwater Aquaculture Operations Coordination" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 0322 freshwater aquaculture farm coordination covering pond records, water quality, health concerns, operation scheduling, and supply ordering." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/freshwater-aquaculture-operations-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-0322 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-0322: cloud-itonami-isic-0322" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic0322ToRepositoryAnchor",
+    "fromObject": "Isic0322SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic0322ToCanonicalParent",
+    "fromObject": "Isic0322SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-0322-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,36 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "PondRecord": "entityId",
-  "WaterQualityReading": "entityId",
-  "HealthConcernFlag": "entityId",
-  "OperationSchedule": "entityId",
-  "SupplyOrderProposal": "entityId"
+  "Isic0322SchemeEntry": "schemeEntryId",
+  "Isic0322ConceptNode": "conceptNodeId",
+  "Isic0322CrosswalkEdge": "crosswalkEdgeId",
+  "Isic0322Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "log-pond-stock-update": {
-    "objectType": "PondRecord",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic0322SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "record-water-quality-reading": {
-    "objectType": "WaterQualityReading",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic0322ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "flag-health-concern": {
-    "objectType": "HealthConcernFlag",
-    "primaryKey": "entityId"
-  },
-  "propose-operation-schedule": {
-    "objectType": "OperationSchedule",
-    "primaryKey": "entityId"
-  },
-  "submit-supply-order-proposal": {
-    "objectType": "SupplyOrderProposal",
-    "primaryKey": "entityId"
-  },
-  "escalate-health-concern-to-human": {
-    "objectType": "HealthConcernFlag",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic0322CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
